@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>B類テニス部 - アンケート</title>
+  <title>B類テニス部 - アンケート集計</title>
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
   <link
     href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
@@ -16,156 +16,161 @@
     integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
     crossorigin="anonymous"
   ></script>
+  <style>
+    body { background-color: #f4f6f9; color: #1f2937; }
+    .app-container { max-width: 520px; }
+    .surface-card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+    }
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.5rem;
+      font-weight: 700;
+    }
+  </style>
 </head>
 <body>
-  <div class="mx-auto px-3 pt-3" style="max-width:520px">
-    <h2>アンケート</h2>
-    <p id="liffStatus" class="text-muted small">LINEログインを確認中...</p>
+  <div class="container app-container py-3 px-3">
+    <div class="d-flex justify-content-between align-items-baseline mb-2">
+      <h1 class="h4 fw-bold mb-0">アンケート集計</h1>
+      <span id="liffStatus" class="text-muted small">LINEログインを確認中...</span>
+    </div>
+
+    <div class="mb-3">
+      <select id="surveySelect" class="form-select form-select-sm" disabled>
+        <option value="55代同期旅行-静岡">55代同期旅行-静岡</option>
+      </select>
+    </div>
+
+    <div id="rankingContainer">
+      <div class="surface-card p-3 text-muted small">読み込み中...</div>
+    </div>
   </div>
 
-  <div class="mx-auto px-3 pt-3" style="max-width:520px">
-    <h3>Q. 一番うるさい人</h3>
-  </div>
-  
-  <div class="accordion mx-auto px-3 pt-3"  style="max-width:520px">
-    <div class="accordion-item">
-      <h2 class="accordion-header">
-        <button
-          class="accordion-button collapsed"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#panelsStayOpen-collapseOne"
-          aria-expanded="false"
-          aria-controls="panelsStayOpen-collapseOne"
-        >
-          1位  ようじろう
-        </button>
-      </h2>
-      <div id="panelsStayOpen-collapseOne" class="accordion-collapse collapse">
-        <div class="accordion-body">
-          <p>・理由1</p>
-          <p>・理由2</p>
-          <p>・理由3</p>
-          <p>・理由4</p>
-        </div>
-      </div>
-    </div>
-    <div class="accordion-item">
-      <h2 class="accordion-header">
-        <button
-          class="accordion-button collapsed"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#panelsStayOpen-collapseTwo"
-          aria-expanded="false"
-          aria-controls="panelsStayOpen-collapseTwo"
-        >
-          2位  なおと
-        </button>
-      </h2>
-      <div id="panelsStayOpen-collapseTwo" class="accordion-collapse collapse">
-        <div class="accordion-body">
-          <p>・理由1</p>
-          <p>・理由2</p>
-          <p>・理由3</p>
-          <p>・理由4</p>
-        </div>
-      </div>
-    </div>
-    <div class="accordion-item">
-      <h2 class="accordion-header">
-        <button
-          class="accordion-button collapsed"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#panelsStayOpen-collapseThree"
-          aria-expanded="false"
-          aria-controls="panelsStayOpen-collapseThree"
-        >
-          3位  かなと
-        </button>
-      </h2>
-      <div id="panelsStayOpen-collapseThree" class="accordion-collapse collapse">
-        <div class="accordion-body">
-          <p>・理由1</p>
-          <p>・理由2</p>
-          <p>・理由3</p>
-          <p>・理由4</p>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="mx-auto px-3 pt-3" style="max-width:520px">
-    <h3>Q. 一番静かな人</h3>
-  </div>
-  
-  <div class="accordion mx-auto px-3 pt-3"  style="max-width:520px">
-    <div class="accordion-item">
-      <h2 class="accordion-header">
-        <button
-          class="accordion-button collapsed"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#panelsStayOpen-collapseForth"
-          aria-expanded="false"
-          aria-controls="panelsStayOpen-collapseForth"
-        >
-          1位  ともき
-        </button>
-      </h2>
-      <div id="panelsStayOpen-collapseForth" class="accordion-collapse collapse">
-        <div class="accordion-body">
-          <p>・理由1</p>
-          <p>・理由2</p>
-          <p>・理由3</p>
-          <p>・理由4</p>
-        </div>
-      </div>
-    </div>
-    <div class="accordion-item">
-      <h2 class="accordion-header">
-        <button
-          class="accordion-button collapsed"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#panelsStayOpen-collapseFifth"
-          aria-expanded="false"
-          aria-controls="panelsStayOpen-collapseFifth"
-        >
-          2位  よしと
-        </button>
-      </h2>
-      <div id="panelsStayOpen-collapseFifth" class="accordion-collapse collapse">
-        <div class="accordion-body">
-          <p>・理由1</p>
-          <p>・理由2</p>
-          <p>・理由3</p>
-          <p>・理由4</p>
-        </div>
-      </div>
-    </div>
-    <div class="accordion-item">
-      <h2 class="accordion-header">
-        <button
-          class="accordion-button collapsed"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#panelsStayOpen-collapseSix"
-          aria-expanded="false"
-          aria-controls="panelsStayOpen-collapseSix"
-        >
-          3位  けいたろう
-        </button>
-      </h2>
-      <div id="panelsStayOpen-collapseSix" class="accordion-collapse collapse">
-        <div class="accordion-body">
-          <p>・理由1</p>
-          <p>・理由2</p>
-          <p>・理由3</p>
-          <p>・理由4</p>
-        </div>
-      </div>
-    </div>
-  </div>
+  <script>
+    // 銀行口座アプリとは別のアンケート集計用LIFF IDを設定してください
+    const SURVEY_LIFF_ID = "YOUR_SURVEY_LIFF_ID";
+    const GAS_WEBAPP_URL = "YOUR_SURVEY_GAS_WEBAPP_URL";
+
+    let currentUserId = "";
+
+    const escapeHtml = (str) => String(str ?? "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#39;");
+
+    function renderRanking(questions) {
+      const container = document.getElementById("rankingContainer");
+      if (!Array.isArray(questions) || questions.length === 0) {
+        container.innerHTML = '<div class="surface-card p-3 text-muted small">集計データがありません。</div>';
+        return;
+      }
+
+      container.innerHTML = questions.map((q, qIdx) => {
+        const itemsHtml = (q.ranked || []).map((item, rIdx) => {
+          const collapseId = `survey-q${qIdx}-r${rIdx}`;
+          const reasonsHtml = (item.reasons && item.reasons.length)
+            ? item.reasons.map((reason) => `<p class="mb-1">・${escapeHtml(reason)}</p>`).join("")
+            : '<p class="mb-0 text-muted">理由の記載なし</p>';
+
+          return `
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#${collapseId}"
+                  aria-expanded="false"
+                  aria-controls="${collapseId}"
+                >
+                  <span class="rank-badge me-2">${item.rank}位</span>
+                  <span class="fw-semibold">${escapeHtml(item.name)}</span>
+                  <span class="ms-auto me-2 badge text-bg-light border">${item.count}票</span>
+                </button>
+              </h2>
+              <div id="${collapseId}" class="accordion-collapse collapse">
+                <div class="accordion-body small">
+                  ${reasonsHtml}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <section class="mb-4">
+            <h2 class="h6 fw-bold mb-2">Q. ${escapeHtml(q.title)}</h2>
+            <div class="accordion surface-card overflow-hidden shadow-sm">
+              ${itemsHtml || '<div class="p-3 text-muted small">回答がありません。</div>'}
+            </div>
+          </section>
+        `;
+      }).join("");
+    }
+
+    async function loadSurvey(sheetName) {
+      const url = `${GAS_WEBAPP_URL}?userId=${encodeURIComponent(currentUserId)}&sheet=${encodeURIComponent(sheetName)}`;
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+
+      if (!data.ok) {
+        document.getElementById("liffStatus").textContent = "閲覧権限なし";
+        document.getElementById("rankingContainer").innerHTML =
+          `<div class="surface-card p-3 text-danger small">閲覧権限がありません（${escapeHtml(data.error || "")} / ${escapeHtml(data.detail || "")}）</div>`;
+        return;
+      }
+
+      document.getElementById("liffStatus").textContent = `管理者: ${data.adminName}`;
+
+      const select = document.getElementById("surveySelect");
+      if (Array.isArray(data.surveys) && data.surveys.length > 0) {
+        select.innerHTML = data.surveys
+          .map((s) => `<option value="${escapeHtml(s.title)}">${escapeHtml(s.title)}</option>`)
+          .join("");
+        select.value = data.currentSheet || sheetName;
+        select.disabled = false;
+      }
+
+      renderRanking(data.questions);
+    }
+
+    async function initAndLoad() {
+      const statusEl = document.getElementById("liffStatus");
+      try {
+        await liff.init({ liffId: SURVEY_LIFF_ID });
+        if (!liff.isLoggedIn()) {
+          statusEl.textContent = "LINEログインへ移動中...";
+          liff.login({ redirectUri: window.location.href });
+          return;
+        }
+
+        const profile = await liff.getProfile();
+        currentUserId = profile.userId;
+
+        const select = document.getElementById("surveySelect");
+        select.addEventListener("change", () => {
+          loadSurvey(select.value).catch((err) => {
+            console.error(err);
+            statusEl.textContent = `エラー: ${err.message || err}`;
+          });
+        });
+
+        await loadSurvey(select.value);
+      } catch (err) {
+        console.error(err);
+        statusEl.textContent = `エラー: ${err.message || err}`;
+      }
+    }
+
+    initAndLoad();
+  </script>
 </body>
 </html>
